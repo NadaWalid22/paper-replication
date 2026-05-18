@@ -1,0 +1,27 @@
+data:
+  data_dir: data/drive/
+  image_size: 512        # resize to square
+  patch_size: null       # null = full image, or set to 256 for patch training
+  train_split: 0.8       # of the 20 training images
+  augment: true
+
+model:
+  use_batchnorm: true    # paper doesn't use BN — set false for strict replication
+  base_channels: 64      # paper uses 64
+  depth: 4               # encoder depth (4 → 5 resolution levels including bottleneck)
+  dropout: 0.0
+
+training:
+  epochs: 100
+  batch_size: 4
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  patience: 15
+  seed: 42
+  device: auto
+  loss: combined         # bce | dice | combined
+
+logging:
+  save_dir: results/
+  checkpoint_dir: results/checkpoints/
+  log_every: 5
