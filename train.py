@@ -161,18 +161,19 @@ def main() -> None:
     )
 
     batch_size = train_cfg["batch_size"]
+    n_workers = 0 if device.type == "mps" else 2
     train_loader = DataLoader(
         train_dataset,
         batch_size=batch_size,
         shuffle=True,
-        num_workers=2,
+        num_workers=n_workers,
         pin_memory=(device.type == "cuda"),
     )
     val_loader = DataLoader(
         val_dataset,
         batch_size=batch_size,
         shuffle=False,
-        num_workers=2,
+        num_workers=n_workers,
         pin_memory=(device.type == "cuda"),
     )
 

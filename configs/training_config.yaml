@@ -1,6 +1,6 @@
 data:
-  data_dir: data/drive/
-  image_size: 512        # resize to square
+  data_dir: data/drive/DRIVE/
+  image_size: 256        # resize to square (512 for full resolution)
   patch_size: null       # null = full image, or set to 256 for patch training
   train_split: 0.8       # of the 20 training images
   augment: true
